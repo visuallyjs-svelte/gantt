@@ -13,9 +13,9 @@ import {Gantt} from "./gantt.ts";
 
 export function createRenderOptions(gantt:Gantt):SurfaceOptions {
     return {
-        activeFiltering:true,
 
-        edges:{
+        edges: {
+            activeFiltering: true,
             anchors:[
                 "Right", "Left"
             ],
@@ -28,15 +28,7 @@ export function createRenderOptions(gantt:Gantt):SurfaceOptions {
                 }
             }
         },
-        dragOptions:{
-            autoPan:false,
-            // this drag constrain function constrains the node to only drag in the X axis.
-            // @ts-ignore
-            constrainFunction:(desiredLoc: PointXY, dragEl: HTMLElement, constrainRect: Size, size: Size, currentLoc: PointXY) => {
-                return {x:Math.max(0, desiredLoc.x), y:currentLoc.y}
-            },
-            cssFilter:".vjs-gantt-day-stripe, .vjs-gantt-day-stripe-alt, .vjs-gantt-day-stripes"
-        },
+
         consumeRightClick:false,
         plugins:[
             {
@@ -45,7 +37,7 @@ export function createRenderOptions(gantt:Gantt):SurfaceOptions {
                     widthAttribute:"size",
                     // @ts-ignore
                     payloadGenerator:(node:Node, payload:InternalTask) => {
-                        const newStart = gantt.minValue() + pixelsToMilliseconds(payload.left)
+                        const newStart = gantt.minValue() + pixelsToMilliseconds(payload.x)
                         const newEnd = newStart + pixelsToMilliseconds(payload.size)
                         return {
                             start:newStart,
@@ -77,5 +69,13 @@ export function createRenderOptions(gantt:Gantt):SurfaceOptions {
                 surface.model.clearSelection()
             }
         }
-    }
+    , vertices: { dragOptions: {
+            autoPan:false,
+            // this drag constrain function constrains the node to only drag in the X axis.
+            // @ts-ignore
+            constrainFunction:(desiredLoc: PointXY, dragEl: HTMLElement, constrainRect: Size, size: Size, currentLoc: PointXY) => {
+                return {x:Math.max(0, desiredLoc.x), y:currentLoc.y}
+            },
+            cssFilter:".vjs-gantt-day-stripe, .vjs-gantt-day-stripe-alt, .vjs-gantt-day-stripes"
+        } }}
 }

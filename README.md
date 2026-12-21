@@ -1,9 +1,9 @@
-# Gantt - VisuallyJs React
+# Gantt in Svelte
 
-A Gantt chart is a type of bar chart that illustrates a project schedule. It displays the start and finish dates of the terminal elements and summary elements of a project, showing dependencies between tasks and the progress of each activity over time. Gantt charts are indispensable tools for project management and planning.
+Plan dated tasks, dependencies and milestones.
 
-https://visuallyjs.com/demonstrations/gantt
+Run `npm install` and `npm run dev` in this directory. Open the address printed by Vite. Run `npm run build` for a production build and `npm run preview` to serve it locally.
 
-## Screenshot
+Zoom in to inspect dates. Move a task and try Undo and Redo.
 
-![Gantt screenshot](https://static.visuallyjs.com/img/app-card/gantt-2400.png)
+See the [implementation guide](ABOUT.md) for the data model, source files and extension points.

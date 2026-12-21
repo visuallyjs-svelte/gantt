@@ -74,30 +74,20 @@ export function getWeekOfYear(dateInMillis:number) {
     return [ weekOfYear, startOfThisWeek, startOfFirstWeek.getTime()]
 }
 
-const dateRe=/([0-9]{4,4})([0-9]{2,2})([0-9]{2,2})/
+const dateRe = /^(\d{4})-?(\d{2})-?(\d{2})$/
 
 export function parseDate(date:string|number):number {
 
     if (typeof date === 'string') {
-
-
-        const parts = date.match(dateRe),
-          // @ts-ignore
-            y = parseInt(parts[1], 10),
-          // @ts-ignore
+        const parts = date.trim().match(dateRe)
+        if (!parts) {
+            throw new Error(`Invalid date format: "${date}"`)
+        }
+        const y = parseInt(parts[1], 10),
             mo = parseInt(parts[2], 10),
-          // @ts-ignore
             day = parseInt(parts[3], 10)
 
-        const d = new Date()
-        d.setMilliseconds(0)
-        d.setFullYear(y)
-        d.setMonth(mo - 1)
-        d.setDate(day)
-        d.setHours(0)
-        d.setMinutes(0)
-        d.setSeconds(0)
-        return d.getTime()
+        return new Date(y, mo - 1, day).getTime()
     } else {
         return date
     }

@@ -149,7 +149,7 @@ export class Gantt extends EventGenerator {
 
                 if (visible) {
                     surface?.model.updateNode(node.id, {
-                        top: y + ((this.rowHeight - this.barHeight) / 2)
+                        y: y + ((this.rowHeight - this.barHeight) / 2)
                     })
                     y += this.rowHeight
                 }
@@ -174,7 +174,7 @@ export class Gantt extends EventGenerator {
 
     listSubtasks(entry: Node): Array<Node> {
         const t = this.model.getNodes().filter(n => n.data.parent == entry.id)
-        t.sort((a,b) => a.data.top - b.data.top)
+        t.sort((a,b) => a.data.y - b.data.y)
         return t
     }
 
@@ -202,13 +202,13 @@ export class Gantt extends EventGenerator {
     }
 
     /**
-     * Invoked after a vertex has been moved. The vertex data has been updated with a new `left` value, which we use to
+     * Invoked after a vertex has been moved. The vertex data has been updated with a new `x` value, which we use to
      * compute the task's distance from the start date, and therefore its start date.
      * @param p
      */
     taskMoved(p:VertexUpdatedParams) {
         const displayMinValue = this.displayStart
-        const startMillis = displayMinValue + pixelsToMilliseconds(p.vertex.data['left'])
+        const startMillis = displayMinValue + pixelsToMilliseconds(p.vertex.data['x'])
         const endMillis = startMillis + pixelsToMilliseconds(p.vertex.data['size'])
         const dayRange = millisecondsToDays(endMillis - startMillis)
 
@@ -229,8 +229,7 @@ export class Gantt extends EventGenerator {
                 start,
                 end,
                 dayRange,
-                //left:((start - gantt.minValue()) / ONE_DAY_IN_MILLISECONDS) * STEP_WIDTH,
-                left:((start - this.displayStart) / ONE_DAY_IN_MILLISECONDS) * STEP_WIDTH,
+                x:((start - this.displayStart) / ONE_DAY_IN_MILLISECONDS) * STEP_WIDTH,
                 size:dayRange * STEP_WIDTH
             })
 
@@ -281,6 +280,7 @@ export class Gantt extends EventGenerator {
         })
 
         const undoRedo = () => {
+            this.displayEnd = computeMax(this.model)
             this.configureHeaders()
             this.configureLabels()
             this.configureDays()
@@ -320,14 +320,14 @@ export class Gantt extends EventGenerator {
                     milestone: type === TYPE_MILESTONE
                 }
 
-                // calculate left
+                // calculate x
                 const min = this.displayStart
-                const left = ((start - min) / ONE_DAY_IN_MILLISECONDS) * STEP_WIDTH
+                const x = ((start - min) / ONE_DAY_IN_MILLISECONDS) * STEP_WIDTH
                 // @ts-ignore
-                newTask.left = left
+                newTask.x = x
 
-                // calculate top
-                let top = 0
+                // calculate y
+                let y = 0
                 const nodes = this.model.getNodes()
 
                 if (parent != null) {
@@ -343,21 +343,21 @@ export class Gantt extends EventGenerator {
 
                     const lastNode = getDeepLastNode(parent)
                     if (lastNode) {
-                        top = (lastNode.data.top || 0) + this.rowHeight
+                        y = (lastNode.data.y || 0) + this.rowHeight
                     } else {
-                        top = (this.rowHeight - this.barHeight) / 2
+                        y = (this.rowHeight - this.barHeight) / 2
                     }
                 } else {
                     if (nodes.length > 0) {
-                        const maxTop = Math.max(...nodes.map(n => n.data.top || 0))
-                        top = maxTop + this.rowHeight
+                        const maxY = Math.max(...nodes.map(n => n.data.y || 0))
+                        y = maxY + this.rowHeight
                     } else {
-                        top = (this.rowHeight - this.barHeight) / 2
+                        y = (this.rowHeight - this.barHeight) / 2
                     }
                 }
 
                 // @ts-ignore
-                newTask.top = top
+                newTask.y = y
 
                 this.addTask(newTask)
                 this.relayoutTasks()
@@ -459,7 +459,7 @@ export class Gantt extends EventGenerator {
 
         const _one = (entry: Node, indent: number) => {
             const collapsed = entry.data['collapsed'] === true
-            newEntries.push({id: entry.id, name: entry.data.name, indent, type: entry.type, collapsed, y:entry.data.top})
+            newEntries.push({id: entry.id, name: entry.data.name, indent, type: entry.type, collapsed, y:entry.data.y})
             if (!collapsed) {
                 this.listSubtasks(entry).forEach(st => _one(st, indent + 1))
             }

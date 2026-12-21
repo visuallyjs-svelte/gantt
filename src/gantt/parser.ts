@@ -122,8 +122,8 @@ export function GanttParser(data:SerializedGantt, model:VisuallyJsModel, paramet
     _registerNodes(rootId)
 
     nodes.forEach(node => {
-        node.left = ((node.start - minDate) / ONE_DAY_IN_MILLISECONDS) * STEP_WIDTH,
-        node.top = y + ((gantt.rowHeight - gantt.barHeight) / 2)
+        node.x = ((node.start - minDate) / ONE_DAY_IN_MILLISECONDS) * STEP_WIDTH,
+        node.y = y + ((gantt.rowHeight - gantt.barHeight) / 2)
         gantt.addTask(node)
         y += gantt.rowHeight
     })

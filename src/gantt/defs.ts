@@ -24,7 +24,7 @@ export interface ParsedTask extends Task {
 export interface InternalTask extends ParsedTask {
     dayRange:number
     size:number
-    left:number
+    x:number
     index:number
 }
 
