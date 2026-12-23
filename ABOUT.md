@@ -8,6 +8,8 @@ ready: true
 
 Build interactive Gantt charts with draggable and resizable tasks, hierarchical task groups, milestones, task dependencies, progress tracking, a zoomable timeline, undo/redo and Mermaid import/export.
 
+> **For coding agents.** This guide explains how the starter works and where to make changes. If you already have it running, jump to [Architecture](#architecture).
+
 ## Architecture
 
 The Gantt instance coordinates task dates and its graph model. The header, task labels, canvas and controls share the same timeline. Format conversion belongs to the Gantt modules, so display changes can leave the task data intact.
